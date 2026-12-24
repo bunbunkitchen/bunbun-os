@@ -11,7 +11,7 @@ import StatusBadge from "../../components/ui/StatusBadge";
 import { useToast } from "../../context/ToastContext";
 import { createProductionOutMovements } from "../../services/inventoryService";
 import { getAllIngredients } from "../../services/ingredientService";
-import { getProductionBatchSplits, getProductStockErrorMessage } from "../../services/productStockService";
+import { getBatchSplitGroups, getProductStockErrorMessage } from "../../services/productStockService";
 import {
   getAllProductionBatches,
   recordBakingResult,
@@ -21,8 +21,8 @@ import {
 import { getRecipeItems } from "../../services/recipeService";
 import { scaleRecipeIngredients } from "../../utils/productionCalculator";
 
-const stages = ["Waiting", "Mixing", "Shaping", "Split"];
-const routeLabels = { FROZEN: "Frozen", DIRECT: "Lanjut langsung", REJECT: "Reject" };
+const needsBaking = split => split.route === "DIRECT" && ["PROOFING", "BAKING"].includes(split.status);
+const routeLabels = { FROZEN: "Frozen", DIRECT: "Bake", REJECT: "Reject" };
 
 function getLocalDate() {
   const now = new Date();
@@ -36,24 +36,40 @@ export default function ProductionBatches() {
   const [splitsByBatch, setSplitsByBatch] = useState({});
   const [splitBatch, setSplitBatch] = useState(null);
   const [bakingSplit, setBakingSplit] = useState(null);
+  const [showAll, setShowAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState(null);
   const [pageError, setPageError] = useState("");
 
   const loadData = useCallback(async () => {
     const batchData = await getAllProductionBatches();
-    const splitEntries = await Promise.all(
-      batchData.map(async (batch) => [batch.id, await getProductionBatchSplits(batch.id)])
-    );
+    const groups = await getBatchSplitGroups(batchData.map(batch => batch.id));
     setBatches(batchData);
-    setSplitsByBatch(Object.fromEntries(splitEntries));
+    setSplitsByBatch(groups);
+    setPageError("");
   }, []);
 
   useEffect(() => {
-    loadData()
-      .catch((error) => setPageError(error.message || "Production batch gagal dimuat."))
-      .finally(() => setLoading(false));
+    async function initialize() {
+      try {
+        await loadData();
+      } catch (error) {
+        setPageError(error.message || "Production batch gagal dimuat.");
+      } finally {
+        setLoading(false);
+      }
+    }
+    initialize();
   }, [loadData]);
+
+  async function refreshAfterSave() {
+    try {
+      await loadData();
+    } catch {
+      setPageError("Data sudah tersimpan. Muat ulang halaman untuk melihat stok terbaru.");
+      setBatches([]);
+    }
+  }
 
   async function createInventoryConsumption(batch) {
     if (batch.inventoryConsumed) return;
@@ -118,16 +134,15 @@ export default function ProductionBatches() {
         await createInventoryConsumption(batch);
         inventoryConsumed = true;
       }
-      await updateProductionBatch(batch.id, {
+      const updated = await updateProductionBatch(batch.id, {
         selesai: batch.selesai,
         reject: batch.reject,
         status: nextStatus,
         inventoryConsumed,
       });
-      await loadData();
-      toast.success(nextStatus === "Mixing"
-        ? "Produksi dimulai dan pemakaian bahan berhasil dicatat."
-        : "Batch siap dicatat hasil shaping-nya.");
+      setBatches(previous => previous.map(item => item.id === batch.id ? updated : item));
+      if (nextStatus === "Shaping") setSplitBatch(updated);
+      else toast.success("Mixing dimulai. Pemakaian bahan tercatat.");
     } catch (error) {
       const message = error.message || "Tahap produksi gagal diperbarui.";
       setPageError(message);
@@ -149,8 +164,8 @@ export default function ProductionBatches() {
         movementDate: splitBatch.tanggal,
         operationKey: values.operationKey,
       });
-      await loadData();
       setSplitBatch(null);
+      await refreshAfterSave();
       toast.success("Hasil shaping berhasil dibagi.");
     } catch (error) {
       const message = getProductStockErrorMessage(error);
@@ -168,8 +183,8 @@ export default function ProductionBatches() {
         movementDate: getLocalDate(),
         operationKey: values.operationKey,
       });
-      await loadData();
       setBakingSplit(null);
+      await refreshAfterSave();
       toast.success("Hasil baking berhasil dicatat dan stok produk jadi bertambah.");
     } catch (error) {
       const message = getProductStockErrorMessage(error);
@@ -180,16 +195,30 @@ export default function ProductionBatches() {
 
   if (loading) return <LoadingState message="Memuat production batch..." />;
 
+  const active = batches.filter(batch =>
+    ["Waiting", "Mixing", "Shaping"].includes(batch.status)
+    || splitsByBatch[batch.id]?.some(needsBaking)
+  );
+
   return (
     <div>
-      <PageTitle title="Production Batch" subtitle="Pantau shaping, frozen, proofing, dan baking setiap batch" />
+      <PageTitle title="Production Batch" subtitle="Mixing → Shaping → Frozen atau langsung bake" />
+      <div className="mb-4 flex gap-2">
+        {[false, true].map(all => (
+          <button key={String(all)} type="button" aria-pressed={showAll === all}
+            className={`rounded-full px-4 py-3 text-sm font-semibold ${showAll === all ? "bg-espresso text-white" : "bg-white"}`}
+            onClick={() => setShowAll(all)}>
+            {all ? "Semua batch" : `Perlu diproses (${active.length})`}
+          </button>
+        ))}
+      </div>
       {pageError && <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">{pageError}</div>}
 
-      {!batches.length ? (
-        <Card><p className="py-10 text-center text-gray-500">Belum ada production batch.</p></Card>
+      {!(showAll ? batches : active).length ? (
+        <Card><p className="py-10 text-center text-gray-500">Tidak ada batch di daftar ini.</p></Card>
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
-          {batches.map((batch) => {
+          {(showAll ? batches : active).map((batch) => {
             const splits = splitsByBatch[batch.id] || [];
             const isProcessing = processingId === batch.id;
             return (
@@ -210,22 +239,9 @@ export default function ProductionBatches() {
                   <div><p className="text-gray-500">Reject</p><p className="mt-1 font-semibold">{batch.reject} pcs</p></div>
                 </div>
 
-                {stages.includes(batch.status) && (
-                  <div className="mt-6">
-                    <p className="mb-3 text-sm text-gray-500">Tahap Produksi</p>
-                    <div className="flex flex-wrap gap-2">
-                      {stages.map((stage) => {
-                        const current = stages.indexOf(batch.status);
-                        const index = stages.indexOf(stage);
-                        return <span key={stage} className={`rounded-full px-3 py-1 text-xs font-semibold ${index === current ? "bg-amber-700 text-white" : index < current ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"}`}>{stage}</span>;
-                      })}
-                    </div>
-                  </div>
-                )}
-
                 {splits.length > 0 && (
                   <div className="mt-6 space-y-3">
-                    <p className="text-sm font-semibold text-gray-700">Pecahan Batch</p>
+                    <p className="text-sm font-semibold text-gray-700">Hasil shaping</p>
                     {splits.map((split) => (
                       <div key={split.id} className="rounded-xl border border-stone-200 p-3">
                         <div className="flex items-start justify-between gap-3">
@@ -236,7 +252,7 @@ export default function ProductionBatches() {
                           </div>
                           <StatusBadge status={split.status} />
                         </div>
-                        {split.route === "DIRECT" && ["PROOFING", "BAKING"].includes(split.status) && (
+                        {needsBaking(split) && (
                           <div className="mt-3 flex justify-end">
                             <Button onClick={() => setBakingSplit(split)}>Catat Hasil Baking</Button>
                           </div>
@@ -248,15 +264,15 @@ export default function ProductionBatches() {
 
                 <div className="mt-6 flex justify-end gap-3">
                   {batch.status === "Shaping" && (
-                    <Button onClick={() => setSplitBatch(batch)} disabled={!batch.productId}>Catat Hasil Shaping</Button>
+                    <Button onClick={() => setSplitBatch(batch)} disabled={!batch.productId}>Hasil Shaping</Button>
                   )}
                   {["Waiting", "Mixing"].includes(batch.status) && (
-                    <Button onClick={() => handleNextStage(batch)} disabled={isProcessing}>
-                      {isProcessing ? "Memproses..." : batch.status === "Waiting" ? "Mulai Mixing" : "Lanjut Shaping"}
+                    <Button onClick={() => handleNextStage(batch)} disabled={processingId !== null || (batch.status === "Mixing" && !batch.productId)}>
+                      {isProcessing ? "Memproses..." : batch.status === "Waiting" ? "Mulai Mixing" : "Hasil Shaping"}
                     </Button>
                   )}
                 </div>
-                {batch.status === "Shaping" && !batch.productId && <p className="mt-3 text-sm text-red-600">Produk pada recipe belum terhubung.</p>}
+                {["Mixing", "Shaping"].includes(batch.status) && !batch.productId && <p className="mt-3 text-sm text-red-600">Produk pada recipe belum terhubung.</p>}
               </Card>
             );
           })}

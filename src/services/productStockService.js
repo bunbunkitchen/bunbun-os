@@ -86,10 +86,25 @@ function mapMovement(row) {
   };
 }
 
-export async function getProductionBatchSplits(productionBatchId) {
-  const { data, error } = await supabase.from(SPLIT_TABLE).select(`*, products (sku, nama)`).eq("production_batch_id", productionBatchId).eq("is_deleted", false).order("created_at", { ascending: true });
-  if (error) throwProductStockError(error);
-  return (data ?? []).map(mapSplit);
+export async function getBatchSplitGroups(batchIds) {
+  const groups = {};
+  const size = 500;
+  for (let i = 0; i < batchIds.length; i += 100) {
+    for (let start = 0; ; start += size) {
+      const { data, error } = await supabase.from(SPLIT_TABLE)
+        .select("*")
+        .in("production_batch_id", batchIds.slice(i, i + 100))
+        .eq("is_deleted", false)
+        .order("created_at").order("id")
+        .range(start, start + size - 1);
+      if (error) throwProductStockError(error);
+      for (const row of data) {
+        (groups[row.production_batch_id] ??= []).push(mapSplit(row));
+      }
+      if (data.length < size) break;
+    }
+  }
+  return groups;
 }
 
 export async function getFrozenProcessingSplits() {

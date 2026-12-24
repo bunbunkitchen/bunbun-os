@@ -1,3 +1,4 @@
+import { partnerCafes } from "../../data/salesChannels";
 import { useRef, useState } from "react";
 
 import { createProductStockOperationKey } from "../../services/productStockService";
@@ -5,7 +6,7 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 
 const DESTINATIONS = [
-  "The Public Coffee",
+  ...partnerCafes.map(cafe => cafe.label),
   "Penjualan Event",
   "Pesanan Langsung",
   "Sampel/Complimentary",

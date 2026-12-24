@@ -1,15 +1,12 @@
+import { salesChannels } from "../data/salesChannels";
 import { supabase } from "../lib/supabase";
 import { createProductStockOperationKey } from "./productStockService";
 
 const SALES_TABLE = "sales";
-const ITEMS_TABLE = "sale_items";
 
-const CHANNEL_LABELS = {
-  PUBLIC_HUB: "Public Hub",
-  PUBLIC_COFFEE: "The Public Coffee",
-  DIRECT: "Direct / Online",
-  CAFE_OTHER: "Cafe Lain",
-};
+const CHANNEL_LABELS = Object.fromEntries(
+  salesChannels.map(({ value, label }) => [value, label])
+);
 
 const ORDER_TYPE_LABELS = {
   DINE_IN: "Dine In",

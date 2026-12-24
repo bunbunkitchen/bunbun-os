@@ -1,3 +1,4 @@
+import { salesChannels } from "../../data/salesChannels";
 import { useEffect, useMemo, useState } from "react";
 
 import Button from "../../components/ui/Button";
@@ -11,13 +12,7 @@ import {
   getAllSales,
 } from "../../services/salesService";
 
-const CHANNEL_OPTIONS = [
-  { value: "ALL", label: "Semua" },
-  { value: "PUBLIC_HUB", label: "Public Hub" },
-  { value: "PUBLIC_COFFEE", label: "The Public Coffee" },
-  { value: "DIRECT", label: "Direct / Online" },
-  { value: "CAFE_OTHER", label: "Cafe Lain" },
-];
+const CHANNEL_OPTIONS = [{ value: "ALL", label: "Semua" }, ...salesChannels];
 
 function formatDate(date) {
   if (!date) return "-";
@@ -42,21 +37,15 @@ export default function Sales() {
   const [channelFilter, setChannelFilter] = useState("ALL");
   const [dateFilter, setDateFilter] = useState(getToday());
 
-  async function loadSales() {
-    try {
-      setLoading(true);
-      setPageError("");
-      setSales(await getAllSales());
-    } catch (error) {
-      console.error("Gagal mengambil penjualan:", error);
-      setPageError(error.message || "Data penjualan gagal dimuat.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    loadSales();
+    let active = true;
+    getAllSales()
+      .then(rows => { if (active) setSales(rows); })
+      .catch(error => {
+        if (active) setPageError(error.message || "Data penjualan gagal dimuat.");
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   const filteredSales = useMemo(

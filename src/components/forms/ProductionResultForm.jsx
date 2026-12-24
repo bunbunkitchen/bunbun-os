@@ -5,14 +5,13 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 
 export default function ProductionResultForm({ split, onSave, onCancel }) {
-  const [form, setForm] = useState({ goodQty: "", rejectQty: "" });
+  const [form, setForm] = useState({ rejectQty: "" });
   const [errors, setErrors] = useState({});
   const [isSaving, setIsSaving] = useState(false);
   const operationKeyRef = useRef(null);
 
-  const goodQty = Number(form.goodQty || 0);
   const rejectQty = Number(form.rejectQty || 0);
-  const total = goodQty + rejectQty;
+  const goodQty = split.qty - rejectQty;
 
   function handleChange(field, value) {
     setForm((previous) => ({ ...previous, [field]: value }));
@@ -27,7 +26,7 @@ export default function ProductionResultForm({ split, onSave, onCancel }) {
     if (!Number.isInteger(rejectQty) || rejectQty < 0) {
       nextErrors.rejectQty = "Jumlah reject harus bilangan bulat non-negatif.";
     }
-    if (total !== split.qty) {
+    if (rejectQty > split.qty) {
       nextErrors.total = `Total berhasil dan reject harus tepat ${split.qty} pcs.`;
     }
     setErrors(nextErrors);
@@ -54,38 +53,31 @@ export default function ProductionResultForm({ split, onSave, onCancel }) {
     <>
       <h2 className="mb-2 text-2xl font-bold">Catat Hasil Baking</h2>
       <p className="mb-6 text-sm text-gray-500">
-        Bagian direct {split.qty} pcs
+        Jumlah dipanggang {split.qty} pcs
         {split.sourceLotCode ? ` · dari lot ${split.sourceLotCode}` : ""}
       </p>
 
       <div className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">Berhasil</label>
-          <Input type="number" min="0" step="1" value={form.goodQty}
-            disabled={isSaving} onChange={(event) => handleChange("goodQty", event.target.value)} />
-          {error("goodQty")}
+          <p className="text-sm text-muted">Berhasil (otomatis)</p>
+          <p className="py-3 text-xl font-bold">{Number.isInteger(goodQty) && goodQty >= 0 && rejectQty >= 0 ? goodQty : "–"} pcs</p>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">Reject</label>
-          <Input type="number" min="0" step="1" value={form.rejectQty}
+          <label className="mb-1 block text-sm font-medium text-gray-700">Reject (jika ada)</label>
+          <Input aria-label="Reject baking" inputMode="numeric" placeholder="0" max={split.qty} type="number" min="0" step="1" value={form.rejectQty}
             disabled={isSaving} onChange={(event) => handleChange("rejectQty", event.target.value)} />
           {error("rejectQty")}
         </div>
       </div>
 
       <div className="mt-5 rounded-lg bg-stone-100 p-4 text-sm">
-        <div className="flex justify-between gap-4">
-          <span className="text-gray-500">Total dicatat</span>
-          <span className={total === split.qty ? "font-semibold text-green-700" : "font-semibold text-amber-700"}>
-            {total} / {split.qty} pcs
-          </span>
-        </div>
+        <p>Pastikan jumlah berhasil sesuai hasil panggang sebelum masuk stok produk jadi.</p>
         {error("total")}
       </div>
 
       <div className="mt-6 flex justify-end gap-3">
         <Button onClick={onCancel} disabled={isSaving}>Batal</Button>
-        <Button onClick={handleSubmit} disabled={isSaving}>
+        <Button onClick={handleSubmit} disabled={isSaving || !Number.isInteger(goodQty) || goodQty < 0 || rejectQty < 0}>
           {isSaving ? "Menyimpan..." : "Simpan Hasil Baking"}
         </Button>
       </div>

@@ -1,3 +1,4 @@
+import { partnerCafes } from "../../data/salesChannels";
 import { useEffect, useState } from "react";
 
 import Input from "../ui/Input";
@@ -37,26 +38,6 @@ export default function IncomeForm({
 
   const [errors, setErrors] =
     useState({});
-
-  useEffect(() => {
-    if (!initialData) {
-      return;
-    }
-
-    setForm({
-      tanggal:
-        initialData.tanggal || "",
-      totalPenjualan:
-        initialData.totalPenjualan?.toString() ||
-        "",
-      asalSetoran:
-        initialData.asalSetoran || "",
-      kodeLot:
-        initialData.kodeLot || "",
-      keterangan:
-        initialData.keterangan || "",
-    });
-  }, [initialData]);
 
   useEffect(() => {
     let active = true;
@@ -235,7 +216,8 @@ export default function IncomeForm({
 
         <div>
           <Input
-            placeholder="Asal Setoran (contoh: Sewangi Cafe / Event RS)"
+            list="partner-cafes"
+            placeholder="Pilih kafe atau ketik asal setoran"
             value={form.asalSetoran}
             onChange={(event) =>
               handleChange(
@@ -246,6 +228,9 @@ export default function IncomeForm({
             disabled={saving}
           />
 
+          <datalist id="partner-cafes">
+            {partnerCafes.map(cafe => <option key={cafe.value} value={cafe.label} />)}
+          </datalist>
           {renderError("asalSetoran")}
         </div>
 

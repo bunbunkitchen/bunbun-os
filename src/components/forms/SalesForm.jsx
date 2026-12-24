@@ -1,15 +1,11 @@
+import { salesChannels } from "../../data/salesChannels";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import Button from "../ui/Button";
 import { getAllProducts } from "../../services/productService";
 import { createProductStockOperationKey } from "../../services/productStockService";
 
-const CHANNEL_OPTIONS = [
-  { value: "PUBLIC_HUB", label: "Public Hub" },
-  { value: "PUBLIC_COFFEE", label: "The Public Coffee" },
-  { value: "DIRECT", label: "Direct / Online" },
-  { value: "CAFE_OTHER", label: "Cafe Lain" },
-];
+const CHANNEL_OPTIONS = salesChannels;
 
 const ORDER_TYPE_OPTIONS = [
   { value: "DINE_IN", label: "Dine In" },

@@ -1,44 +1,29 @@
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { createProductStockOperationKey } from "../../services/productStockService";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 
 export default function BatchSplitForm({ batch, onSave, onCancel }) {
-  const [form, setForm] = useState({ frozenQty: "", directQty: "", rejectQty: "" });
-  const [errors, setErrors] = useState({});
+  const [route, setRoute] = useState("");
+  const [form, setForm] = useState({ frozenQty: "", rejectQty: "" });
   const [isSaving, setIsSaving] = useState(false);
   const operationKeyRef = useRef(null);
-  const allocation = useMemo(() => {
-    const frozen = Number(form.frozenQty || 0);
-    const direct = Number(form.directQty || 0);
-    const reject = Number(form.rejectQty || 0);
-    const total = frozen + direct + reject;
-    return { frozen, direct, reject, total, remaining: Number(batch.target) - total };
-  }, [batch.target, form]);
+  const reject = Number(form.rejectQty);
+  const usable = batch.target - reject;
+  const frozen = route === "frozen" ? usable : route === "mixed" ? Number(form.frozenQty) : 0;
+  const direct = usable - frozen;
+  const allocation = { frozen, direct, reject };
+  const valid = [reject, frozen, direct].every(n => Number.isInteger(n) && n >= 0)
+    && batch.target > 0 && (usable === 0 || Boolean(route))
+    && (route !== "mixed" || usable === 0 || (frozen > 0 && direct > 0));
 
   function handleChange(field, value) {
-    setForm((previous) => ({ ...previous, [field]: value }));
-    setErrors((previous) => ({ ...previous, [field]: "" }));
-  }
-
-  function validate() {
-    const nextErrors = {};
-    const quantities = ["frozen", "direct", "reject"];
-    quantities.forEach((field) => {
-      if (!Number.isInteger(allocation[field]) || allocation[field] < 0) {
-        nextErrors[`${field}Qty`] = "Jumlah harus bilangan bulat non-negatif.";
-      }
-    });
-    if (allocation.total <= 0) nextErrors.total = "Isi minimal satu jumlah hasil shaping.";
-    if (allocation.total > Number(batch.target)) nextErrors.total = "Total pembagian tidak boleh melebihi jumlah batch.";
-    if (allocation.remaining !== 0) nextErrors.total = "Semua jumlah batch harus dialokasikan sebelum disimpan.";
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    setForm(previous => ({ ...previous, [field]: value }));
   }
 
   async function handleSubmit() {
-    if (!validate() || isSaving) return;
+    if (!valid || isSaving) return;
     const key = operationKeyRef.current || createProductStockOperationKey();
     operationKeyRef.current = key;
     setIsSaving(true);
@@ -49,28 +34,40 @@ export default function BatchSplitForm({ batch, onSave, onCancel }) {
     }
   }
 
-  function renderError(field) {
-    return errors[field] ? <p className="mt-1 text-sm text-red-500">{errors[field]}</p> : null;
-  }
-
   return (
     <>
-      <h2 className="mb-2 text-2xl font-bold">Catat Hasil Shaping</h2>
-      <p className="mb-6 text-sm text-gray-500">Batch {batch.kode} · Jumlah {batch.target} pcs</p>
-      <div className="space-y-4">
-        <div><label className="mb-1 block text-sm font-medium text-gray-700">Masuk Frozen</label><Input type="number" min="0" step="1" value={form.frozenQty} disabled={isSaving} onChange={(event) => handleChange("frozenQty", event.target.value)} />{renderError("frozenQty")}</div>
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Kode lot dibuat otomatis saat hasil disimpan.</div>
-        <div><label className="mb-1 block text-sm font-medium text-gray-700">Lanjut Langsung</label><Input type="number" min="0" step="1" value={form.directQty} disabled={isSaving} onChange={(event) => handleChange("directQty", event.target.value)} />{renderError("directQty")}</div>
-        <div><label className="mb-1 block text-sm font-medium text-gray-700">Reject</label><Input type="number" min="0" step="1" value={form.rejectQty} disabled={isSaving} onChange={(event) => handleChange("rejectQty", event.target.value)} />{renderError("rejectQty")}</div>
-      </div>
-      <div className="mt-5 rounded-lg bg-stone-100 p-4 text-sm">
-        <div className="flex justify-between gap-4"><span className="text-gray-500">Total dialokasikan</span><span className="font-semibold">{allocation.total} pcs</span></div>
-        <div className="mt-2 flex justify-between gap-4"><span className="text-gray-500">Sisa</span><span className={allocation.remaining === 0 ? "font-semibold text-green-700" : "font-semibold text-amber-700"}>{allocation.remaining} pcs</span></div>
-        {renderError("total")}
+      <h2 className="text-xl font-bold">Hasil shaping</h2>
+      <p className="mb-4 text-sm text-muted">{batch.recipe} · {batch.kode} · {batch.target} pcs</p>
+      <fieldset disabled={isSaving} className="space-y-3">
+        <legend className="mb-2 font-medium">Setelah dibentuk, adonan ke mana?</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {[["frozen", "Semua Frozen"], ["direct", "Langsung Bake"], ["mixed", "Sebagian Frozen"]].map(([id, label]) => (
+            <button type="button" key={id} aria-pressed={route === id} onClick={() => setRoute(id)}
+              className={`rounded-xl border px-2 py-3 font-medium ${id === "mixed" ? "col-span-2" : ""} ${route === id ? "bg-espresso text-white" : "border-line"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+        {route === "mixed" && usable > 0 && (
+          <label className="block">Masuk frozen (pcs)
+            <Input type="number" inputMode="numeric" min="1" max={usable - 1} step="1"
+              value={form.frozenQty} onChange={e => handleChange("frozenQty", e.target.value)} />
+          </label>
+        )}
+        <label className="block">Reject shaping (jika ada)
+          <Input type="number" inputMode="numeric" min="0" max={batch.target} step="1" placeholder="0"
+            value={form.rejectQty} onChange={e => handleChange("rejectQty", e.target.value)} />
+        </label>
+      </fieldset>
+      <div aria-live="polite" className="mt-4 rounded-xl bg-linen p-3 text-sm font-semibold">
+        {valid ? `Frozen ${frozen} · Bake ${direct} · Reject ${reject} pcs`
+          : !Number.isInteger(reject) || usable < 0 || reject < 0 ? "Periksa jumlah reject."
+          : route === "mixed" ? "Isi jumlah frozen. Sisanya otomatis masuk bake."
+          : "Pilih tujuan adonan."}
       </div>
       <div className="mt-6 flex justify-end gap-3">
         <Button onClick={onCancel} disabled={isSaving}>Batal</Button>
-        <Button onClick={handleSubmit} disabled={isSaving}>{isSaving ? "Menyimpan..." : "Simpan Hasil"}</Button>
+        <Button onClick={handleSubmit} disabled={isSaving || !valid}>{isSaving ? "Menyimpan..." : "Simpan Hasil"}</Button>
       </div>
     </>
   );
