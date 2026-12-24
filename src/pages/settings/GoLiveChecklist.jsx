@@ -106,7 +106,7 @@ export default function GoLiveChecklist() {
     <div>
       <PageTitle
         title="Go Live Checklist"
-        subtitle="Checklist kesiapan Bunbun Kitchen"
+        subtitle="Checklist kesiapan bunbun. BAKEHOUSE"
       />
 
       <Card>

@@ -9,7 +9,7 @@ export default function Button({
   const isDeleteButton = className.includes("bg-red-600");
 
   const normalizedClassName = isEditButton
-    ? "!bg-[#E8EDE2] !text-[#5F6F4F] !border !border-[#D5DDCA] hover:!bg-[#DCE4D3] hover:!text-[#4F5F42]"
+    ? "!bg-linen !text-espresso !border !border-line hover:!bg-oat hover:!text-espresso"
     : isDeleteButton
       ? "!bg-[#F3E2DF] !text-[#9A625B] !border !border-[#E7CFCA] hover:!bg-[#EAD3CF] hover:!text-[#87534D]"
       : className;

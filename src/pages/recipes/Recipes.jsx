@@ -191,7 +191,7 @@ export default function Recipes() {
 
       <MasterPage
         title="Recipe"
-        subtitle="Kelola master Recipe Bunbun Kitchen"
+        subtitle="Kelola master Recipe bunbun. BAKEHOUSE"
         sectionTitle="Daftar Recipe"
         sectionDescription="Master Recipe untuk costing, produksi, dan kebutuhan bahan baku"
         searchPlaceholder="Cari Recipe..."

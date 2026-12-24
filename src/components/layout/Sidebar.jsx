@@ -151,7 +151,7 @@ export default function Sidebar({
             fixed
             inset-0
             z-40
-            bg-[#3F4335]/40
+            bg-espresso/40
             lg:hidden
           "
         />
@@ -167,8 +167,8 @@ export default function Sidebar({
           w-64
           flex-col
           border-r
-          border-[#D9D8D0]
-          bg-white
+          border-white/20
+          bg-espresso
           shadow-xl
           transition-transform
           duration-200
@@ -182,16 +182,8 @@ export default function Sidebar({
         `}
       >
         {/* BRAND HEADER */}
-        <div className="flex items-start justify-between border-b border-[#D9D8D0] px-6 py-5">
-          <div>
-            <h1 className="text-2xl font-bold text-[#595E48]">
-              Bunbun OS
-            </h1>
-
-            <p className="mt-1 text-sm text-[#777A6D]">
-              Bunbun Kitchen
-            </p>
-          </div>
+        <div className="flex items-center justify-between border-b border-white/20 px-6 py-5">
+          <h1><img src="/bakehouse-light.svg" alt="bunbun. BAKEHOUSE" className="w-40 h-auto" /></h1>
 
           <button
             type="button"
@@ -205,10 +197,10 @@ export default function Sidebar({
               justify-center
               rounded-lg
               text-2xl
-              text-[#777A6D]
+              text-white/80
               transition
-              hover:bg-[#F1F3ED]
-              hover:text-[#595E48]
+              hover:bg-white/15
+              hover:text-white
               lg:hidden
             "
           >
@@ -238,14 +230,14 @@ export default function Sidebar({
                   ${
                     isActive
                       ? `
-                        bg-[#595E48]
-                        text-white
+                        bg-white
+                        text-espresso
                         shadow-sm
                       `
                       : `
-                        text-[#3F4335]
-                        hover:bg-[#F1F3ED]
-                        hover:text-[#595E48]
+                        text-white
+                        hover:bg-white/15
+                        hover:text-white
                       `
                   }
                 `
@@ -261,13 +253,13 @@ export default function Sidebar({
         </nav>
 
         {/* USER FOOTER */}
-        <div className="border-t border-[#D9D8D0] px-5 py-4">
-          <p className="truncate text-sm font-semibold text-[#3F4335]">
+        <div className="border-t border-white/20 px-5 py-4">
+          <p className="truncate text-sm font-semibold text-white">
             {profile?.full_name ||
               "Pengguna Bunbun OS"}
           </p>
 
-          <p className="mt-1 text-xs capitalize text-[#777A6D]">
+          <p className="mt-1 text-xs capitalize text-white/80">
             {role || "user"}
           </p>
         </div>

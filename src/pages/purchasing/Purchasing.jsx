@@ -212,7 +212,7 @@ export default function Purchasing() {
 
       <MasterPage
         title="Purchasing"
-        subtitle="Catat pembelian bahan baku Bunbun Kitchen"
+        subtitle="Catat pembelian bahan baku bunbun. BAKEHOUSE"
         sectionTitle="Daftar Pembelian"
         sectionDescription="Pembelian otomatis menambah stok bahan baku dan mencatat pengeluaran"
         searchPlaceholder="Cari pembelian..."

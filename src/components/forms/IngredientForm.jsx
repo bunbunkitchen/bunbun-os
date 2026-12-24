@@ -339,7 +339,7 @@ export default function IngredientForm({
         <Button
           onClick={handleSubmit}
           disabled={saving}
-          className="!bg-[#E8EDE2] !text-[#5F6F4F] !border !border-[#D5DDCA] hover:!bg-[#DCE4D3] hover:!text-[#4F5F42]"
+          className="!bg-linen !text-espresso !border !border-line hover:!bg-oat hover:!text-espresso"
         >
           {saving
             ? "Menyimpan..."

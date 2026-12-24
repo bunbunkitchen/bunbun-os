@@ -175,7 +175,7 @@ export default function Ingredients() {
 
       <MasterPage
         title="Bahan Baku"
-        subtitle="Kelola master bahan baku Bunbun Kitchen"
+        subtitle="Kelola master bahan baku bunbun. BAKEHOUSE"
         sectionTitle="Daftar Bahan Baku"
         sectionDescription="Master data bahan untuk recipe, purchasing, inventory, dan produksi"
         searchPlaceholder="Cari bahan baku..."

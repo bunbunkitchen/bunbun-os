@@ -47,7 +47,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <PageTitle title="Dashboard" subtitle="Ringkasan operasional Bunbun Kitchen hari ini" />
+      <PageTitle title="Dashboard" subtitle="Ringkasan operasional bunbun. BAKEHOUSE hari ini" />
       {pageError && <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">{pageError}</div>}
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {isOwner && <>

@@ -164,7 +164,7 @@ export default function Expense() {
 
       <MasterPage
         title="Pengeluaran"
-        subtitle="Catat pengeluaran operasional Bunbun Kitchen"
+        subtitle="Catat pengeluaran operasional bunbun. BAKEHOUSE"
         sectionTitle="Daftar Pengeluaran"
         sectionDescription="Kategori: gaji, bahan baku, dan maintenance"
         searchPlaceholder="Cari pengeluaran..."

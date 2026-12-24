@@ -146,7 +146,7 @@ export default function Categories() {
 
       <MasterPage
         title="Kategori"
-        subtitle="Kelola kategori produk Bunbun Kitchen"
+        subtitle="Kelola kategori produk bunbun. BAKEHOUSE"
         sectionTitle="Daftar Kategori"
         sectionDescription="Master kategori untuk pengelompokan produk"
         searchPlaceholder="Cari kategori..."

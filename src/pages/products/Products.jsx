@@ -163,9 +163,9 @@ export default function Products() {
 
       <MasterPage
         title="Produk"
-        subtitle="Kelola master produk Bunbun Kitchen"
+        subtitle="Kelola master produk bunbun. BAKEHOUSE"
         sectionTitle="Daftar Produk"
-        sectionDescription="Master data seluruh produk Bunbun Kitchen"
+        sectionDescription="Master data seluruh produk bunbun. BAKEHOUSE"
         searchPlaceholder="Cari produk..."
         addButtonText="+ Tambah Produk"
         columns={columns}

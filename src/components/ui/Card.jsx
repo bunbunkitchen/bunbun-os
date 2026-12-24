@@ -4,7 +4,7 @@ export default function Card({ children, className = "" }) {
       className={`
         bg-white
         rounded-xl
-        shadow-md
+        border border-line
         p-6
         ${className}
       `}

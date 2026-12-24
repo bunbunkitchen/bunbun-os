@@ -287,7 +287,7 @@ export default function Reports() {
         title="Laporan"
         subtitle={
           isBaker
-            ? "Rekap operasional Bunbun Kitchen"
+            ? "Rekap operasional bunbun. BAKEHOUSE"
             : "Tampilkan laporan berdasarkan jenis dan periode tanggal"
         }
       />

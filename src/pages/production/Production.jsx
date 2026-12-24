@@ -196,7 +196,7 @@ export default function Production() {
 
       <MasterPage
         title="Produksi"
-        subtitle="Kelola production order Bunbun Kitchen"
+        subtitle="Kelola production order bunbun. BAKEHOUSE"
         sectionTitle="Daftar Production Order"
         sectionDescription="Rencana produksi berdasarkan recipe dan target output"
         searchPlaceholder="Cari production order..."

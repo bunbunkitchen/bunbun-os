@@ -3,7 +3,7 @@ import Currency from "../ui/Currency";
 
 function RejectBadge({ rate = 0 }) {
   let color =
-    "text-[#595E48] bg-[#C7CDBF]";
+    "text-espresso bg-oat";
 
   if (rate >= 5) {
     color =
@@ -32,13 +32,13 @@ export default function BusinessIntelligence({
 
   return (
     <div>
-      <h2 className="mb-5 text-2xl font-bold text-[#3F4335]">
+      <h2 className="mb-5 text-2xl font-bold text-espresso">
         Business Intelligence
       </h2>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h3 className="mb-5 text-lg font-semibold text-[#3F4335]">
+          <h3 className="mb-5 text-lg font-semibold text-espresso">
             {showFinance
               ? "Insight Bulan Ini"
               : "Insight Produksi"}
@@ -48,11 +48,11 @@ export default function BusinessIntelligence({
             {showFinance && (
               <>
                 <div className="flex justify-between">
-                  <span className="text-[#777A6D]">
+                  <span className="text-muted">
                     Income
                   </span>
 
-                  <strong className="text-[#595E48]">
+                  <strong className="text-espresso">
                     <Currency
                       value={
                         data.monthlyIncome
@@ -62,7 +62,7 @@ export default function BusinessIntelligence({
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-[#777A6D]">
+                  <span className="text-muted">
                     Expense
                   </span>
 
@@ -76,11 +76,11 @@ export default function BusinessIntelligence({
                 </div>
 
                 <div className="flex justify-between">
-                  <span className="text-[#777A6D]">
+                  <span className="text-muted">
                     Profit
                   </span>
 
-                  <strong className="text-[#595E48]">
+                  <strong className="text-espresso">
                     <Currency
                       value={
                         data.monthlyProfit
@@ -92,11 +92,11 @@ export default function BusinessIntelligence({
             )}
 
             <div className="flex justify-between">
-              <span className="text-[#777A6D]">
+              <span className="text-muted">
                 Produksi Bulan Ini
               </span>
 
-              <strong className="text-[#3F4335]">
+              <strong className="text-espresso">
                 {Number(
                   data.monthlyFinished || 0
                 ).toLocaleString(
@@ -107,7 +107,7 @@ export default function BusinessIntelligence({
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-[#777A6D]">
+              <span className="text-muted">
                 Reject Rate Hari Ini
               </span>
 
@@ -119,11 +119,11 @@ export default function BusinessIntelligence({
             </div>
 
             <div className="flex justify-between">
-              <span className="text-[#777A6D]">
+              <span className="text-muted">
                 Stok Rendah
               </span>
 
-              <strong className="text-[#3F4335]">
+              <strong className="text-espresso">
                 {data.lowStockCount || 0}
               </strong>
             </div>
@@ -131,14 +131,14 @@ export default function BusinessIntelligence({
         </Card>
 
         <Card>
-          <h3 className="mb-5 text-lg font-semibold text-[#3F4335]">
+          <h3 className="mb-5 text-lg font-semibold text-espresso">
             Top Produk Bulan Ini
           </h3>
 
           {!data.productionByRecipe ||
           data.productionByRecipe.length ===
             0 ? (
-            <p className="text-[#777A6D]">
+            <p className="text-muted">
               Belum ada produksi.
             </p>
           ) : (
@@ -161,16 +161,16 @@ export default function BusinessIntelligence({
                       key={recipe.kode}
                     >
                       <div className="flex justify-between text-sm">
-                        <span className="text-[#3F4335]">
+                        <span className="text-espresso">
                           {recipe.nama}
                         </span>
 
-                        <strong className="text-[#595E48]">
+                        <strong className="text-espresso">
                           {recipe.selesai}
                         </strong>
                       </div>
 
-                      <div className="mt-1 h-2 rounded-full bg-[#ECE1DD]">
+                      <div className="mt-1 h-2 rounded-full bg-linen">
                         <div
                           className="h-2 rounded-full bg-[#C7A491]"
                           style={{
@@ -188,14 +188,14 @@ export default function BusinessIntelligence({
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card>
-          <h3 className="mb-4 text-lg font-semibold text-[#3F4335]">
+          <h3 className="mb-4 text-lg font-semibold text-espresso">
             Batch Sedang Berjalan
           </h3>
 
           {!data.activeBatchItems ||
           data.activeBatchItems.length ===
             0 ? (
-            <p className="text-[#595E48]">
+            <p className="text-espresso">
               Tidak ada batch aktif.
             </p>
           ) : (
@@ -204,22 +204,22 @@ export default function BusinessIntelligence({
                 (batch) => (
                   <div
                     key={batch.id}
-                    className="rounded-lg border border-[#D9D8D0] bg-[#F5F3EE] p-3"
+                    className="rounded-lg border border-line bg-linen p-3"
                   >
-                    <div className="font-semibold text-[#3F4335]">
+                    <div className="font-semibold text-espresso">
                       {batch.kode}
                     </div>
 
-                    <div className="text-sm text-[#777A6D]">
+                    <div className="text-sm text-muted">
                       {batch.recipeNama}
                     </div>
 
                     <div className="mt-2 flex justify-between text-sm">
-                      <span className="text-[#777A6D]">
+                      <span className="text-muted">
                         {batch.status}
                       </span>
 
-                      <span className="font-medium text-[#595E48]">
+                      <span className="font-medium text-espresso">
                         {batch.selesai} /{" "}
                         {batch.target}
                       </span>
@@ -232,13 +232,13 @@ export default function BusinessIntelligence({
         </Card>
 
         <Card>
-          <h3 className="mb-4 text-lg font-semibold text-[#3F4335]">
+          <h3 className="mb-4 text-lg font-semibold text-espresso">
             Bahan Hampir Habis
           </h3>
 
           {data.lowStockCount ===
           0 ? (
-            <p className="text-[#595E48]">
+            <p className="text-espresso">
               Semua stok aman.
             </p>
           ) : (
@@ -250,11 +250,11 @@ export default function BusinessIntelligence({
                     className="flex justify-between rounded-lg border border-[#EECFCA] bg-[#FAEFED] p-3"
                   >
                     <div>
-                      <div className="font-semibold text-[#3F4335]">
+                      <div className="font-semibold text-espresso">
                         {item.nama}
                       </div>
 
-                      <div className="text-sm text-[#777A6D]">
+                      <div className="text-sm text-muted">
                         Minimum{" "}
                         {
                           item.minimumStok

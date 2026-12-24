@@ -188,7 +188,7 @@ export default function Settings() {
     <div>
       <PageTitle
         title="Settings"
-        subtitle="Pengaturan profil Bunbun Kitchen"
+        subtitle="Pengaturan profil bunbun. BAKEHOUSE"
       />
 
       {pageError && (
@@ -228,7 +228,7 @@ export default function Settings() {
                   event.target.value
                 )
               }
-              placeholder="Bunbun Kitchen"
+              placeholder="bunbun. BAKEHOUSE"
             />
           </div>
 
@@ -327,7 +327,7 @@ export default function Settings() {
                 )
               }
               rows={4}
-              placeholder="Alamat Bunbun Kitchen"
+              placeholder="Alamat bunbun. BAKEHOUSE"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-amber-600"
             />
           </div>

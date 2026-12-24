@@ -18,14 +18,14 @@ export default function MainLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#ECE1DD]">
+    <div className="min-h-screen bg-linen">
       <Sidebar
         open={sidebarOpen}
         onClose={closeSidebar}
       />
 
       <div className="min-h-screen lg:pl-64">
-        <div className="sticky top-0 z-30 border-b border-[#D9D8D0] bg-white">
+        <div className="sticky top-0 z-30 border-b border-line bg-white">
           <div className="flex items-center">
             <button
               type="button"
@@ -40,9 +40,9 @@ export default function MainLayout() {
                 justify-center
                 rounded-lg
                 text-2xl
-                text-[#595E48]
+                text-espresso
                 transition
-                hover:bg-[#F1F3ED]
+                hover:bg-linen
                 lg:hidden
               "
             >

@@ -140,7 +140,7 @@ export default function MasterPage({
                   saving ||
                   deleting
                 }
-                className="!bg-[#E8EDE2] !text-[#5F6F4F] shadow-sm hover:!bg-[#DCE4D3] hover:!text-[#4F5F42]"
+                className="!bg-linen !text-espresso shadow-sm hover:!bg-oat hover:!text-espresso"
               >
                 {editButtonText}
               </Button>

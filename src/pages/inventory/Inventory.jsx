@@ -336,7 +336,7 @@ export default function Inventory() {
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <PageTitle
           title="Inventory"
-          subtitle="Pantau stok dan pergerakan item Bunbun Kitchen"
+          subtitle="Pantau stok dan pergerakan item bunbun. BAKEHOUSE"
         />
         {role === "owner" && (
   <div className="flex flex-wrap gap-2">

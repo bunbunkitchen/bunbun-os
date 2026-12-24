@@ -77,7 +77,7 @@ export default function ProtectedRoute({
         title="Profil tidak ditemukan"
         message={
           authError ||
-          "Akun ini belum memiliki profil Bunbun OS. Hubungi Owner Bunbun Kitchen."
+          "Akun ini belum memiliki profil Bunbun OS. Hubungi Owner bunbun. BAKEHOUSE."
         }
         onLogout={signOut}
       />
@@ -88,7 +88,7 @@ export default function ProtectedRoute({
     return (
       <AccessMessage
         title="Akun tidak aktif"
-        message="Akses akun ini telah dinonaktifkan. Hubungi Owner Bunbun Kitchen apabila akun perlu diaktifkan kembali."
+        message="Akses akun ini telah dinonaktifkan. Hubungi Owner bunbun. BAKEHOUSE apabila akun perlu diaktifkan kembali."
         onLogout={signOut}
       />
     );

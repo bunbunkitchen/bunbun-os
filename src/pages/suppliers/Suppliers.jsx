@@ -180,7 +180,7 @@ export default function Suppliers() {
 
       <MasterPage
         title="Supplier"
-        subtitle="Kelola master supplier Bunbun Kitchen"
+        subtitle="Kelola master supplier bunbun. BAKEHOUSE"
         sectionTitle="Supplier"
         sectionDescription="Data pemasok bahan baku dan kebutuhan operasional"
         searchPlaceholder="Cari supplier..."

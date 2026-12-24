@@ -5,11 +5,11 @@ import { useAuth } from "../../context/AuthContext";
 
 function LoadingScreen() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#ECE1DD]">
+    <div className="flex min-h-screen items-center justify-center bg-linen">
       <div className="text-center">
-        <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#C7CDBF] border-t-[#595E48]" />
+        <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-oat border-t-espresso" />
 
-        <p className="mt-4 font-medium text-[#595E48]">
+        <p className="mt-4 font-medium text-espresso">
           Memuat Bunbun OS...
         </p>
       </div>
@@ -23,18 +23,18 @@ function AccountProblem({
   onLogout,
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#ECE1DD] p-5">
-      <div className="w-full max-w-md rounded-2xl border border-[#D9D8D0] bg-white p-8 text-center shadow-lg">
-        <h1 className="text-3xl font-bold text-[#595E48]">
-          🍞 Bunbun OS
+    <div className="flex min-h-screen items-center justify-center bg-espresso p-5">
+      <div className="w-full max-w-md rounded-2xl border border-line bg-white p-8 text-center shadow-lg">
+        <h1 className="text-3xl font-bold text-espresso">
+          <img src="/bakehouse.svg" alt="bunbun. BAKEHOUSE" className="mx-auto h-auto w-56" />
         </h1>
 
-        <div className="mt-7 rounded-xl border border-[#EECFCA] bg-[#ECE1DD] p-5">
+        <div className="mt-7 rounded-xl border border-[#EECFCA] bg-linen p-5">
           <h2 className="font-bold text-[#C97B78]">
             {title}
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-[#777A6D]">
+          <p className="mt-2 text-sm leading-6 text-muted">
             {message}
           </p>
         </div>
@@ -48,13 +48,13 @@ function AccountProblem({
             mt-6
             w-full
             rounded-lg
-            bg-[#595E48]
+            bg-espresso
             px-4
             py-3
             font-semibold
             text-white
             transition
-            hover:bg-[#4D523E]
+            hover:bg-roast
           "
         >
           Kembali ke Login
@@ -133,7 +133,7 @@ export default function Login() {
         title="Profil tidak ditemukan"
         message={
           authError ||
-          "Akun ini belum memiliki profil Bunbun OS. Hubungi Owner Bunbun Kitchen."
+          "Akun ini belum memiliki profil Bunbun OS. Hubungi Owner bunbun. BAKEHOUSE."
         }
         onLogout={signOut}
       />
@@ -148,7 +148,7 @@ export default function Login() {
     return (
       <AccountProblem
         title="Akun tidak aktif"
-        message="Akses akun ini telah dinonaktifkan. Hubungi Owner Bunbun Kitchen apabila akun perlu diaktifkan kembali."
+        message="Akses akun ini telah dinonaktifkan. Hubungi Owner bunbun. BAKEHOUSE apabila akun perlu diaktifkan kembali."
         onLogout={signOut}
       />
     );
@@ -192,16 +192,16 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#ECE1DD] p-5">
-      <div className="w-full max-w-md rounded-2xl border border-[#D9D8D0] bg-white p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-espresso p-5">
+      <div className="w-full max-w-md rounded-2xl border border-line bg-white p-8 shadow-lg">
 
         {/* BRAND */}
-        <h1 className="mb-2 text-center text-3xl font-bold text-[#595E48]">
-          🍞 Bunbun OS
+        <h1 className="mb-2 text-center text-3xl font-bold text-espresso">
+          <img src="/bakehouse.svg" alt="bunbun. BAKEHOUSE" className="mx-auto h-auto w-56" />
         </h1>
 
-        <p className="mb-8 text-center text-[#777A6D]">
-          Selamat datang kembali
+        <p className="mb-8 text-center text-muted">
+          Masuk ke Bunbun OS
         </p>
 
         {/* FORM */}
@@ -214,7 +214,7 @@ export default function Login() {
           <div>
             <label
               htmlFor="email"
-              className="mb-2 block text-sm font-medium text-[#3F4335]"
+              className="mb-2 block text-sm font-medium text-espresso"
             >
               Email
               <span className="text-[#C97B78]">
@@ -236,18 +236,18 @@ export default function Login() {
                 w-full
                 rounded-lg
                 border
-                border-[#D9D8D0]
+                border-line
                 bg-white
                 p-3
-                text-[#3F4335]
+                text-espresso
                 outline-none
                 transition
-                placeholder:text-[#A5A69D]
-                focus:border-[#919682]
+                placeholder:text-muted
+                focus:border-roast
                 focus:ring-2
-                focus:ring-[#C7CDBF]
+                focus:ring-oat
                 disabled:cursor-not-allowed
-                disabled:bg-[#F5F3EE]
+                disabled:bg-linen
               "
               value={email}
               onChange={(event) => {
@@ -266,7 +266,7 @@ export default function Login() {
           <div>
             <label
               htmlFor="password"
-              className="mb-2 block text-sm font-medium text-[#3F4335]"
+              className="mb-2 block text-sm font-medium text-espresso"
             >
               Password
               <span className="text-[#C97B78]">
@@ -287,18 +287,18 @@ export default function Login() {
                 w-full
                 rounded-lg
                 border
-                border-[#D9D8D0]
+                border-line
                 bg-white
                 p-3
-                text-[#3F4335]
+                text-espresso
                 outline-none
                 transition
-                placeholder:text-[#A5A69D]
-                focus:border-[#919682]
+                placeholder:text-muted
+                focus:border-roast
                 focus:ring-2
-                focus:ring-[#C7CDBF]
+                focus:ring-oat
                 disabled:cursor-not-allowed
-                disabled:bg-[#F5F3EE]
+                disabled:bg-linen
               "
               value={password}
               onChange={(event) => {
@@ -321,7 +321,7 @@ export default function Login() {
                 rounded-lg
                 border
                 border-[#EECFCA]
-                bg-[#ECE1DD]
+                bg-linen
                 px-4
                 py-3
                 text-sm
@@ -339,15 +339,15 @@ export default function Login() {
             className="
               w-full
               rounded-lg
-              bg-[#595E48]
+              bg-espresso
               p-3
               font-semibold
               text-white
               transition
-              hover:bg-[#4D523E]
+              hover:bg-roast
               focus:outline-none
               focus:ring-2
-              focus:ring-[#C7CDBF]
+              focus:ring-oat
               focus:ring-offset-2
               disabled:cursor-not-allowed
               disabled:opacity-60
