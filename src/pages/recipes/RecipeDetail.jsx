@@ -507,6 +507,7 @@ export default function RecipeDetail() {
 
       <div className="mb-6">
         <RecipeCostSummary
+          kategori={recipe.kategori}
           totalCost={totalCost}
           yieldQty={
             recipe.yield
