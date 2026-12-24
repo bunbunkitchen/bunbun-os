@@ -1,9 +1,9 @@
 export const partnerCafes = [
   { value: "PUBLIC_HUB", label: "Public Hub" },
   { value: "PUBLIC_COFFEE", label: "The Public Coffee" },
-  { value: "KEKOPI", label: "Kekopi" },
-  { value: "KINAREE", label: "Kinaree" },
-  { value: "BUKIT_NAGRAK", label: "Bukit Nagrak" },
+  { value: "KEKOPI", label: "Kekopi Space" },
+  { value: "KINAREE", label: "Kinaree Eight" },
+  { value: "BUKIT_NAGRAK", label: "Bukit Cafe Nagrak" },
 ];
 
 export const salesChannels = [
