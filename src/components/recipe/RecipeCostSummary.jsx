@@ -15,13 +15,15 @@ function overhead(values) {
 }
 
 export default function RecipeCostSummary({
+  kategori = "",
   totalCost = 0,
   yieldQty = 0,
   yieldUnit = "pcs",
   costPerYield = 0,
 }) {
   const { role, user } = useAuth();
-  const pcs = String(yieldUnit).trim().toLowerCase() === "pcs";
+  const filling = String(kategori).trim().toLowerCase() === "filling";
+  const pcs = !filling && String(yieldUnit).trim().toLowerCase() === "pcs";
   const [budget, setBudget] = useState(null);
   const [draft, setDraft] = useState([]);
   const [message, setMessage] = useState("");
@@ -58,7 +60,7 @@ export default function RecipeCostSummary({
       if (error || !data) throw new Error();
       setBudget(data.hpp_budget);
       setDraft(data.hpp_budget);
-      setMessage("Tersimpan untuk seluruh resep per pcs.");
+      setMessage("Tersimpan untuk seluruh resep per pcs selain isian.");
     } catch {
       setMessage("Gagal menyimpan atau data sudah berubah. Muat ulang halaman sebelum mencoba lagi.");
     } finally {
@@ -117,11 +119,12 @@ export default function RecipeCostSummary({
         </p>
       </div>
     </div>
-    {!pcs && <p>Biaya operasional hanya berlaku untuk resep per pcs.</p>}
+    {filling && <p className="mt-3 text-sm">Subresep isian · Biaya bahan per {yieldUnit} dihitung dari biaya satu batch dibagi hasilnya. Biaya operasional ditambahkan pada produk jadi.</p>}
+    {!pcs && !filling && <p>Biaya operasional hanya berlaku untuk resep per pcs.</p>}
     {pcs && budget && role === "owner" && (
       <details className="mt-4 rounded-xl border p-4">
         <summary className="cursor-pointer font-semibold">Atur biaya HPP 2027</summary>
-        <p className="my-3 text-sm">Perubahan langsung berlaku untuk semua resep per pcs. Kurir dibagi ke seluruh penjualan dengan asumsi 52 minggu per tahun. Total biaya tambahan dibulatkan ke atas ke kelipatan Rp50.</p>
+        <p className="my-3 text-sm">Perubahan langsung berlaku untuk semua resep per pcs selain isian. Kurir dibagi ke seluruh penjualan dengan asumsi 52 minggu per tahun. Total biaya tambahan dibulatkan ke atas ke kelipatan Rp50.</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {labels.map((label, i) => <label key={label} className="text-sm">{label}
             <input type="number" min={i === 2 ? 1 : 0} step="1" disabled={saving}
@@ -136,7 +139,7 @@ export default function RecipeCostSummary({
           <>Tambahan per pcs <Currency value={preview} /> · Total HPP <Currency value={Number(costPerYield || 0) + preview} /></>}</p>
         <button type="button" disabled={saving || preview === null}
           className="rounded-lg bg-stone-900 px-4 py-2 text-white disabled:opacity-50"
-          onClick={save}>{saving ? "Menyimpan…" : "Simpan untuk semua resep per pcs"}</button>
+          onClick={save}>{saving ? "Menyimpan…" : "Simpan untuk semua resep per pcs selain isian"}</button>
       </details>
     )}
     {pcs && message && <p role="status" className="mt-2">{message}</p>}
